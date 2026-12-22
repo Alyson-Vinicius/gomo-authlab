@@ -1,0 +1,28 @@
+# Laboratório local. Mantenha as duas portas restritas ao próprio computador.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - juice
+
+  gomo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8090:8000"
+    volumes:
+      - gomo-data:/app/data
+    networks:
+      - gomo
+
+# Cada aplicação usa uma rede própria. O Gomo herda o HEALTHCHECK do Dockerfile.
+networks:
+  juice: {}
+  gomo: {}
+
+# Volume do projeto Compose, separado do ambiente manual anterior.
+volumes:
+  gomo-data: {}
