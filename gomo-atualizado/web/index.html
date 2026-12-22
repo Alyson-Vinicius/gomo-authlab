@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gomo • AuthLab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/account.css"><script defer src="/shop.js"></script><script defer src="/account.js"></script></head>
+<body><header><nav class="wrap"><a class="brand" href="#loja">gomo<span>.</span></a><div id="tabs"><a href="#loja">Loja</a><a href="#lab"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>AuthLab</a></div>
+<button id="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>Entrar</span></button><button id="bag" aria-label="Abrir sacola"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></svg><b>0</b></button></nav></header>
+<main class="wrap"><section id="store">
+<div class="hero"><h1>Fruta de verdade.<br>Até a última gota.</h1><a class="cta" href="#sabores">Ver sabores <span>↓</span></a></div>
+<div id="sabores"><h2>Nossos sucos</h2><div id="filters"><button aria-pressed="true">Todos</button><button>Clássicos</button><button>Misturas</button></div></div>
+<div id="grid"></div></section>
+<section id="laboratory" hidden><p class="eyebrow">AUTHLAB &nbsp; / &nbsp; OWASP A07:2025</p><h1>Proteções da conta</h1>
+<div class="columns"><div><h2>Verificações</h2>
+<article><h3>Política de senha</h3><p>O servidor exige de 15 a 128 caracteres, pelo menos quatro diferentes e rejeita alguns padrões comuns. O AuthLab usa Argon2id para armazenar senhas.</p><button id="examples">Comparar exemplos</button> <button data-mode="register">Criar conta</button><div id="comparison" aria-live="polite"></div></article>
+<article><h3>Limite de tentativas</h3><p>Após cinco falhas consecutivas na conta, o servidor bloqueia o login por cinco minutos. Durante o bloqueio, retorna HTTP 429.</p><button data-mode="login">Abrir login</button></article>
+<article><h3>Recuperação de uso único</h3><p>O código privado substitui perguntas pessoais. Ao redefinir a senha, o servidor troca o código e revoga as sessões da conta.</p><button data-mode="recover">Recuperar conta</button></article>
+<article><h3>Sessão e logout</h3><p>A sessão dura até 30 minutos. Use a verificação antes e depois de sair para comparar o acesso ao perfil.</p><button id="check">Verificar sessão</button> <button data-mode="profile">Minha conta</button></article></div>
+<aside><h2>Atividade desta aba</h2><p>Respostas recebidas nesta página. Os eventos somem ao recarregar.</p><div id="events" aria-live="polite"></div><button id="clear">Limpar histórico</button></aside></div></section>
+<footer>Gomo é uma loja fictícia do AuthLab. Use apenas dados de teste.</footer></main>
+<dialog id="cart" aria-label="Sacola"><button id="close" aria-label="Fechar sacola">×</button><h2>Sua sacola</h2><div id="items"></div><div id="total"></div><button class="cta" id="finish">Concluir pedido</button><p>Simulação sem cobrança ou entrega.</p></dialog><div id="toast" role="status"></div></body></html>

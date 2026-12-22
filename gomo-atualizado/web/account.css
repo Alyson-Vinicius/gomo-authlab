@@ -1,0 +1,54 @@
+#gomo-account {
+  --ga-forest:#133e36;
+  --ga-green:#12624f;
+  --ga-muted:#516b63;
+  position:fixed; inset:0; z-index:3100;
+  margin:auto; padding:0; width:min(448px,calc(100vw - 28px)); height:fit-content;
+  max-width:100%; max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain;
+  background:#fffef9; color:var(--ga-forest); text-align:left;
+  border:none; border-radius:24px; box-shadow:0 22px 96px #061c173d;
+  font:400 16px/1.42 Arial,sans-serif; letter-spacing:normal;
+}
+#gomo-account:not([open]) {display:none}
+#gomo-account::backdrop {background:rgba(6,34,29,.49);backdrop-filter:blur(4px)}
+body:has(#gomo-account[open]) {overflow:hidden}
+#gomo-account * {box-sizing:border-box}
+#gomo-account .ga-wrap {padding:30px 32px;position:relative}
+#gomo-account button {cursor:pointer; display:inline-flex; align-items:center; justify-content:center; border:none; padding:0; font:inherit; font-weight:700; color:var(--ga-green); background:none; transition:background .15s,color .15s}
+#gomo-account button:disabled {opacity:.62; cursor:progress}
+#gomo-account button:focus-visible,#gomo-account textarea:focus,#gomo-account input:focus {outline:3px solid #dd7726;outline-offset:2px}
+#gomo-account .ga-close {position:absolute; right:20px; top:20px; width:38px; height:38px; font-size:26px; font-weight:400; border-radius:50%; background:#eff3eb; color:var(--ga-forest)}
+#gomo-account .ga-close:hover {background:#e1ebe2}
+#gomo-account .ga-mark {font-size:27px; font-weight:900; letter-spacing:-1.6px;line-height:1}
+#gomo-account .ga-mark span {color:#ee802e}
+#gomo-account h2 {margin:22px 0 6px; font:700 29px/1.15 Arial,sans-serif; color:var(--ga-forest); letter-spacing:-1px; outline:none}
+#gomo-account p {font:400 15px/1.45 Arial,sans-serif; color:var(--ga-muted); margin:0 0 20px}
+#gomo-account label {display:block;margin:14px 0 6px;font-size:14px; font-weight:700}
+#gomo-account form {display:block; margin:0}
+#gomo-account input:not([type=checkbox]),#gomo-account textarea {width:100%;border:1px solid #afc4ba; border-radius:12px; font:400 16px/1.35 Arial,sans-serif; color:var(--ga-forest); padding:12px 14px; background:white}
+#gomo-account textarea {resize:none;background:#f0f6ef;font-family:monospace;overflow-wrap:anywhere;word-break:break-all}
+#gomo-account small {display:block; margin-top:5px;font:400 13px/1.4 Arial,sans-serif;color:var(--ga-muted)}
+#gomo-account .ga-secret {position:relative}
+#gomo-account #ga-pass {padding-right:50px}
+#gomo-account #ga-eye {position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%}
+#gomo-account #ga-eye[aria-pressed=true] {background:#e2f0e6}
+#gomo-account .ga-link {font-size:14px;min-height:30px;text-decoration:underline;text-underline-offset:3px}
+#gomo-account .ga-link:hover {color:#97460f}
+#gomo-account .ga-right {text-align:right;margin-top:6px}
+#gomo-account .ga-bottom {text-align:center;margin-top:15px;color:var(--ga-muted);font-size:14px}
+#gomo-account .ga-primary,#gomo-account .ga-exit {width:100%;min-height:50px;border-radius:999px;background:var(--ga-green);color:white;margin-top:18px}
+#gomo-account .ga-primary:hover {background:#0a4838}
+#gomo-account .ga-exit {margin-top:9px;border:1px solid #b2c9bc;color:var(--ga-forest);background:transparent}
+#gomo-account .ga-exit:hover {background:#eef3ea}
+#gomo-account .ga-ack {display:flex;align-items:center;gap:10px; font-weight:400}
+#gomo-account .ga-ack input {width:20px;height:20px;accent-color:var(--ga-green);flex-shrink:0;margin:0}
+#gomo-account #ga-feedback {padding:12px 14px;font-size:14px;background:#ffede1;color:#8c3311;border-radius:12px;margin-bottom:10px}
+#gomo-account dl {margin:0;padding:17px;background:#edf4eb;border-radius:16px}
+#gomo-account dt {font-size:13px;color:var(--ga-muted)}
+#gomo-account dd {margin:1px 0 0;font-weight:700;overflow-wrap:anywhere}
+#gomo-account dd+dt {margin-top:14px}
+@media(max-width:500px) {
+  #gomo-account .ga-wrap {padding:24px 20px}
+  #gomo-account h2 {font-size:26px}
+}
+#gomo-account [hidden]{display:none!important}
