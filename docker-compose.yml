@@ -1,3 +1,4 @@
+
 # Laboratório local. Mantenha as duas portas restritas ao próprio computador.
 services:
   juice-shop:
@@ -9,7 +10,7 @@ services:
 
   gomo:
     build:
-      context: .
+      context: ./gomo-atualizado
       dockerfile: Dockerfile
     ports:
       - "127.0.0.1:8090:8000"
